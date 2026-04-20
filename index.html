@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трекер привычек</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>Визуализация</h2>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-tab="new">➕ Новая привычка</button>
+                <button class="nav-btn" data-tab="list">📋 Мои привычки</button>
+            </nav>
+            <div class="stats">
+                <div class="stat-item">
+                    <span>Лучшая серия</span>
+                    <strong id="bestStreak">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Всего привычек</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+            </div>
+            <button id="themeToggle" class="theme-btn">🌙 Тёмная тема</button>
+        </aside>
+
+        <main class="main">
+            <div class="header">
+                <h1 id="pageTitle">Мои привычки</h1>
+                <div class="date" id="currentDate"></div>
+            </div>
+
+            <div id="tabNew" class="tab active">
+                <div class="form-card">
+                    <h3>➕ Добавить привычку</h3>
+                    <div class="form-group">
+                        <input type="text" id="habitInput" placeholder="Например: Прогулка, Зарядка, Чтение...">
+                        <button id="addBtn" class="btn-primary">Создать</button>
+                    </div>
+                    <p class="hint">Начните новую полезную привычку сегодня</p>
+                </div>
+                <div class="demo-calendar">
+                    <div class="demo-header">
+                        <span>Пример отметок</span>
+                        <span class="badge">Готово! ✅</span>
+                    </div>
+                    <div class="weekdays">
+                        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+                    </div>
+                    <div class="demo-circles">
+                        <span class="done">✓</span><span class="done">✓</span><span>○</span>
+                        <span class="done">✓</span><span>○</span><span class="done">✓</span><span>○</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tabList" class="tab">
+                <div class="actions">
+                    <button id="resetBtn" class="btn-outline">🔄 Сброс статистики</button>
+                    <button id="exportBtn" class="btn-outline">📎 Экспорт CSV</button>
+                </div>
+                <div id="habitsContainer" class="habits-list">
+                    <div class="empty">✨ Нет привычек. Добавьте первую!</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Редактировать</h3>
+            <input type="text" id="editInput" placeholder="Название привычки">
+            <div class="modal-buttons">
+                <button id="saveEdit" class="btn-primary">Сохранить</button>
+                <button id="deleteHabit" class="btn-danger">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключаем модули -->
+    <script src="theme.js"></script>
+    <script src="calendar.js"></script>
+    <script src="storage.js"></script>
+    <script src="habits.js"></script>
+    <script src="ui.js"></script>
+    <script src="export.js"></script>
+    <script src="modal.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
